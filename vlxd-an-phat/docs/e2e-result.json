@@ -1,0 +1,193 @@
+{
+  "at": "2026-11-27T07:32:57.226Z",
+  "base": "http://localhost:3100",
+  "passed": 37,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Trang chủ tải được",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Hero hiển thị thông điệp",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Có 8 danh mục",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "CTA Khám phá sản phẩm → /san-pham",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "CTA Nhận báo giá → /bao-gia",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Tìm kiếm không dấu 'thep d10'",
+      "pass": true,
+      "info": "Thép cây vằn D10 CB300-V"
+    },
+    {
+      "name": "Tìm kiếm không có kết quả hiển thị trạng thái rỗng",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Lọc danh mục xi măng",
+      "pass": true,
+      "info": "Xi măng PCB40 bao 50kg | Xi măng PCB30 bao 50kg | Vữa khô trộn sẵn xây tô"
+    },
+    {
+      "name": "Sắp xếp Z→A",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Trang chi tiết có giá 'Liên hệ báo giá'",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Huy hiệu giỏ hàng cập nhật",
+      "pass": true,
+      "info": "2"
+    },
+    {
+      "name": "Danh sách báo giá có 2 dòng từ trang SP",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Form báo giá báo lỗi khi thiếu dữ liệu (server)",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Không hiển thị thành công khi lỗi",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Gửi báo giá thành công & có mã",
+      "pass": true,
+      "info": "BG-261127-HLTM"
+    },
+    {
+      "name": "Báo giá đã lưu thật vào kho dữ liệu",
+      "pass": true,
+      "info": "3 dòng, tệp khoi-luong.csv"
+    },
+    {
+      "name": "SĐT được chuẩn hóa",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Tra cứu đúng mã + SĐT",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Tra cứu sai SĐT bị từ chối",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Giỏ có 2 sản phẩm",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Cảnh báo sản phẩm chưa có giá",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Đặt hàng: kiểm tra dữ liệu phía client",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Bắt buộc tích xác nhận điều khoản",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Đặt hàng thành công & có mã",
+      "pass": true,
+      "info": "DH-261127-YAAC"
+    },
+    {
+      "name": "Đơn có hàng chưa giá → chờ báo giá",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Đơn đã lưu, trạng thái cho-bao-gia",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Giỏ được làm trống sau khi đặt",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Quản trị: từ chối sai mật khẩu",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Quản trị: thấy yêu cầu vừa tạo",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Quản trị: cập nhật trạng thái",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: không tràn ngang ở 11 trang",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: mở menu",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: menu → danh mục",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: thanh hành động đáy hiển thị",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "mobile: nút/link khối có chiều cao ≥ 40px",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "tablet: không tràn ngang ở 11 trang",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "Không có lỗi console/JS",
+      "pass": true,
+      "info": ""
+    }
+  ]
+}
