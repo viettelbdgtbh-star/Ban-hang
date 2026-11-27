@@ -55,10 +55,10 @@ export default function Home() {
               Giải pháp cung ứng vật liệu xây dựng dành cho nhà thầu, doanh nghiệp và khách hàng cá nhân.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/san-pham" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-6 text-sm font-bold text-brand-900 hover:bg-brand-50">
+              <Link href="/san-pham" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-6 text-sm font-bold text-brand-900 hover:bg-brand-50 fx-btn">
                 KHÁM PHÁ SẢN PHẨM <IconArrowRight size={18} />
               </Link>
-              <Link href="/bao-gia" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600">
+              <Link href="/bao-gia" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600 fx-btn">
                 <IconQuote size={18} /> NHẬN BÁO GIÁ NGAY
               </Link>
             </div>
@@ -68,7 +68,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="relative mx-auto hidden aspect-[56/44] w-full max-w-[560px] sm:block">
+          <div className="fx-parallax relative mx-auto hidden aspect-[56/44] w-full max-w-[560px] sm:block">
             <HeroArt />
           </div>
         </div>
@@ -91,8 +91,8 @@ export default function Home() {
         <div className="container">
           <SectionHeading eyebrow="Danh mục sản phẩm" title="Vật liệu cho mọi hạng mục công trình" desc="Từ phần thô đến hoàn thiện – chọn danh mục để xem sản phẩm và gửi yêu cầu báo giá." action={{ href: "/san-pham", label: "Xem tất cả sản phẩm" }} />
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-6">
-            {categories.map((c) => (
-              <Link key={c.slug} href={`/san-pham?danh-muc=${c.slug}`} className="group overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-card">
+            {categories.map((c, i) => (
+              <Link key={c.slug} href={`/san-pham?danh-muc=${c.slug}`} data-fw={i * 5 + 2} className="fx-card group overflow-hidden rounded-md border border-line bg-white">
                 <div className="aspect-[16/11] overflow-hidden"><CategoryArt slug={c.slug} className="h-full w-full transition-transform duration-300 group-hover:scale-105" /></div>
                 <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
                   <div>
@@ -126,7 +126,7 @@ export default function Home() {
                 <h2 className="mt-3 text-[26px] font-bold leading-tight md:text-4xl">Một danh sách vật tư –<br />một báo giá trọn gói</h2>
                 <p className="mt-4 text-brand-100">Chọn nhiều sản phẩm, nhập số lượng và địa điểm giao hoặc tải lên bảng khối lượng. Hệ thống cấp mã yêu cầu để quý khách theo dõi trạng thái.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/bao-gia" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600"><IconClipboard size={18} /> Tạo yêu cầu báo giá</Link>
+                  <Link href="/bao-gia" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600 fx-btn"><IconClipboard size={18} /> Tạo yêu cầu báo giá</Link>
                   <Link href="/tra-cuu" className={btn.ghostInverse}>Tra cứu yêu cầu</Link>
                 </div>
               </div>

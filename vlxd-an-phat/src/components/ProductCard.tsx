@@ -26,7 +26,7 @@ export function ProductCard({ p }: { p: Product }) {
   const { addCart, addQuote } = useProductActions(p);
   const cat = categoryBySlug(p.category);
   return (
-    <article className="group flex flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-card">
+    <article data-fw={Number(p.id) - 1} className="fx-card group flex flex-col overflow-hidden rounded-md border border-line bg-white">
       <Link href={`/san-pham/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface-50" tabIndex={-1} aria-hidden>
         <CategoryArt slug={p.category} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
         {p.sample && <span className="absolute left-2 top-2 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-warn-700">Minh họa</span>}
@@ -43,7 +43,7 @@ export function ProductCard({ p }: { p: Product }) {
           <button type="button" onClick={() => addQuote()} className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong px-1 text-[13px] font-semibold text-ink hover:border-brand-600 hover:text-brand-600" aria-label={`Yêu cầu báo giá ${p.name}`}>
             <IconQuote size={16} className="hidden sm:block" /> Báo giá
           </button>
-          <button type="button" onClick={() => addCart()} className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-brand-600 px-1 text-[13px] font-semibold text-white hover:bg-brand-700" aria-label={`Thêm ${p.name} vào giỏ`}>
+          <button type="button" onClick={() => addCart()} className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-brand-600 px-1 text-[13px] font-semibold text-white hover:bg-brand-700 fx-btn" aria-label={`Thêm ${p.name} vào giỏ`}>
             <IconCart size={16} className="hidden sm:block" /> Thêm giỏ
           </button>
         </div>

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { StoreProvider, Toast } from "@/components/StoreProvider";
+import { PointerFx } from "@/components/PointerFx";
 
 export const metadata: Metadata = {
   metadataBase: site.siteUrl ? new URL(site.siteUrl) : undefined,
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <MobileActionBar />
           <Toast />
+          <PointerFx />
         </StoreProvider>
       </body>
     </html>

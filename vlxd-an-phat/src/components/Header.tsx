@@ -59,7 +59,7 @@ function SearchBox({ id, autoFocus = false }: { id: string; autoFocus?: boolean 
         className="h-11 w-full rounded-md border border-line-strong bg-surface-50 pl-4 pr-12 text-base text-ink placeholder:text-ink-muted focus:border-brand-600 focus:bg-white"
         autoComplete="off"
       />
-      <button type="submit" className="absolute right-1 top-1 grid h-9 w-10 place-items-center rounded-sm bg-brand-600 text-white hover:bg-brand-700" aria-label="Tìm kiếm">
+      <button type="submit" className="absolute right-1 top-1 grid h-9 w-10 place-items-center rounded-sm bg-brand-600 text-white hover:bg-brand-700 fx-btn" aria-label="Tìm kiếm">
         <IconSearch size={18} />
       </button>
     </form>
@@ -100,7 +100,7 @@ function HeaderInner() {
         <Logo />
         <div className="hidden flex-1 md:block lg:max-w-xl"><SearchBox id="search-desktop" /></div>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
-          <Link href="/bao-gia" className="relative hidden h-11 items-center gap-2 rounded-md bg-accent-500 px-4 text-sm font-semibold text-ink hover:bg-accent-600 sm:flex">
+          <Link href="/bao-gia" className="relative hidden h-11 items-center gap-2 rounded-md bg-accent-500 px-4 text-sm font-semibold text-ink hover:bg-accent-600 fx-btn sm:flex">
             <IconQuote size={18} /> Báo giá
             <Badge n={quoteCount} />
           </Link>
@@ -139,11 +139,11 @@ function HeaderInner() {
               </div>
             )}
           </div>
-          <Link href="/san-pham" className={`px-3 py-3 hover:text-brand-600 ${pathname.startsWith("/san-pham") ? "text-brand-600" : "text-ink"}`}>Sản phẩm</Link>
+          <Link href="/san-pham" aria-current={pathname.startsWith("/san-pham") ? "page" : undefined} className={`fx-nav px-3 py-3 hover:text-brand-600 ${pathname.startsWith("/san-pham") ? "text-brand-600" : "text-ink"}`}>Sản phẩm</Link>
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={`px-3 py-3 hover:text-brand-600 ${pathname === n.href ? "text-brand-600" : "text-ink"}`}>{n.label}</Link>
+            <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined} className={`fx-nav px-3 py-3 hover:text-brand-600 ${pathname === n.href ? "text-brand-600" : "text-ink"}`}>{n.label}</Link>
           ))}
-          <Link href="/tra-cuu" className="ml-auto px-3 py-3 text-ink-muted hover:text-brand-600">Tra cứu yêu cầu</Link>
+          <Link href="/tra-cuu" className="fx-nav ml-auto px-3 py-3 text-ink-muted hover:text-brand-600">Tra cứu yêu cầu</Link>
         </div>
       </nav>
 

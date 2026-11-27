@@ -73,7 +73,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
                 </select>
               </div>
               <div className="flex gap-2">
-                <button type="submit" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Áp dụng</button>
+                <button type="submit" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 fx-btn">Áp dụng</button>
                 <Link href="/san-pham" className="hidden min-h-11 items-center justify-center rounded-md border border-line-strong px-4 text-sm font-semibold text-ink lg:inline-flex">Xóa lọc</Link>
               </div>
             </div>

@@ -37,7 +37,7 @@ export default async function AdminPage() {
     <div className="container space-y-10 py-10">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Quản trị yêu cầu</h1>
-        <form action={logout}><button className="text-sm font-semibold text-brand-600 hover:underline">Đăng xuất</button></form>
+        <form action={logout}><button className="text-sm font-semibold text-brand-600 fx-link">Đăng xuất</button></form>
       </div>
 
       <section>

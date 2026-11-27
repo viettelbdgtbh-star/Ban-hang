@@ -23,14 +23,14 @@ export function ProductBuyBox({ product: p }: { product: Product }) {
         </div>
       </div>
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
-        <button type="button" disabled={!valid} onClick={() => addQuote(qty)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-5 text-sm font-bold text-ink hover:bg-accent-600 disabled:opacity-50">
+        <button type="button" disabled={!valid} onClick={() => addQuote(qty)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent-500 px-5 text-sm font-bold text-ink hover:bg-accent-600 fx-btn disabled:opacity-50">
           <IconQuote size={18} /> Yêu cầu báo giá
         </button>
-        <button type="button" disabled={!valid} onClick={() => addCart(qty)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 disabled:opacity-50">
+        <button type="button" disabled={!valid} onClick={() => addCart(qty)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700 fx-btn disabled:opacity-50">
           <IconCart size={18} /> Thêm vào giỏ
         </button>
       </div>
-      <p className="mt-3 text-sm"><Link href="/bao-gia" className="font-semibold text-brand-600 hover:underline">Xem danh sách báo giá →</Link></p>
+      <p className="mt-3 text-sm"><Link href="/bao-gia" className="font-semibold text-brand-600 fx-link">Xem danh sách báo giá →</Link></p>
     </div>
   );
 }

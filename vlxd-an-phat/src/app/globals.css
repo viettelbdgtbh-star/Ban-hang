@@ -13,3 +13,69 @@
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 }
+
+/* ===== Hiệu ứng di chuột (hover / pointer) =====
+   - Chỉ bật chuyển động khi thiết bị có chuột thật: (hover: hover) and (pointer: fine)
+   - Tự tắt khi người dùng chọn giảm chuyển động (prefers-reduced-motion) */
+@layer base {
+  a, button, summary, label, [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@layer components {
+  /* Nút: nổi nhẹ + bóng màu + vệt sáng lướt qua, nhấn thì lún xuống */
+  .fx-btn { position: relative; overflow: hidden; isolation: isolate; }
+  .fx-btn::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .fx-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); transition-duration: 80ms; }
+
+  /* Gạch chân chạy từ trái sang phải cho liên kết chữ */
+  .fx-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px;
+    transition: background-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms;
+  }
+  .fx-link:hover, .fx-link:focus-visible { background-size: 100% 1px; }
+
+  /* Menu chính: thanh màu mọc từ giữa ra */
+  .fx-nav { position: relative; }
+  .fx-nav::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px;
+    background: #0A5CC2; transform: scaleX(0); transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .fx-nav:hover::after, .fx-nav[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Thẻ sản phẩm / danh mục: nhấc lên + quầng sáng đi theo con trỏ */
+  .fx-card { position: relative; }
+  .fx-card::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), rgba(10, 92, 194, 0.10), transparent 70%);
+    transition: opacity 300ms;
+  }
+  .fx-card:hover::before { opacity: 1; }
+  .fx-card:hover { border-color: #A9C4EA; }
+
+  /* Hero: các lớp hình minh họa dịch nhẹ theo chuột (parallax) */
+  .fx-layer { transform-box: fill-box; transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fx-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(10, 92, 194, 0.45); }
+  .fx-btn.bg-accent-500:hover:not(:disabled) { box-shadow: 0 8px 20px -6px rgba(242, 140, 40, 0.55); }
+  .fx-btn:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 700ms ease; }
+
+  .fx-card { transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms, border-color 300ms; }
+  .fx-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15,27,45,0.04), 0 16px 32px -8px rgba(15,27,45,0.18); }
+
+  .fx-parallax .fx-layer { transform: translate(calc(var(--px, 0) * var(--d, 8px)), calc(var(--py, 0) * var(--d, 8px))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-btn::after, .fx-card::before { display: none; }
+}

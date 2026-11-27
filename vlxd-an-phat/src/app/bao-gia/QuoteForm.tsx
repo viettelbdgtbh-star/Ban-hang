@@ -101,7 +101,7 @@ export function QuoteForm() {
               <p className="text-sm text-ink-muted">Đang tải danh sách…</p>
             ) : quote.length === 0 ? (
               <div className="rounded-md border border-dashed border-line-strong bg-surface-50 p-5 text-center text-sm text-ink-muted">
-                Chưa có vật tư. <Link href="/san-pham" className="font-semibold text-brand-600 hover:underline">Chọn từ danh mục sản phẩm</Link> hoặc tìm nhanh bên dưới.
+                Chưa có vật tư. <Link href="/san-pham" className="font-semibold text-brand-600 fx-link">Chọn từ danh mục sản phẩm</Link> hoặc tìm nhanh bên dưới.
               </div>
             ) : (
               <ul className="divide-y divide-line rounded-md border border-line">
@@ -179,7 +179,7 @@ export function QuoteForm() {
                 <input ref={fileRef} id="q-file" type="file" className="sr-only" accept=".pdf,.jpg,.jpeg,.png,.webp,.xlsx,.xls,.csv,.docx" onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
               </label>
             </Field>
-            {file && <button type="button" onClick={() => onFile(null)} className="mt-1 text-sm font-medium text-danger-600 hover:underline">Bỏ tệp</button>}
+            {file && <button type="button" onClick={() => onFile(null)} className="mt-1 text-sm font-medium text-danger-600 fx-link">Bỏ tệp</button>}
           </div>
         </FormCard>
 
@@ -201,7 +201,7 @@ export function QuoteForm() {
             <div className="flex justify-between gap-3"><dt className="text-ink-muted">Giao tới</dt><dd className="text-right font-semibold">{delivery.province || "—"}</dd></div>
           </dl>
           {state.s === "err" && <div className="mt-4"><ErrorBox message={state.message} /></div>}
-          <button type="submit" disabled={state.s === "sending"} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accent-500 px-5 text-sm font-bold text-ink hover:bg-accent-600 disabled:opacity-60">
+          <button type="submit" disabled={state.s === "sending"} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accent-500 px-5 text-sm font-bold text-ink hover:bg-accent-600 fx-btn disabled:opacity-60">
             {state.s === "sending" ? "Đang gửi…" : "Gửi yêu cầu báo giá"}
           </button>
           <p className="mt-3 text-xs leading-5 text-ink-muted">Bằng việc gửi, quý khách đồng ý để chúng tôi dùng thông tin liên hệ nhằm phản hồi báo giá theo <Link href="/chinh-sach#bao-mat" className="underline">chính sách bảo mật</Link>.</p>

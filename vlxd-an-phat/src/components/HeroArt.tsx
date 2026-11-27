@@ -9,7 +9,7 @@ export function HeroArt() {
         {Array.from({ length: 10 }).map((_, i) => <path key={`h${i}`} d={`M0 ${i * 48}H560`} />)}
       </g>
       {/* cần cẩu */}
-      <g stroke={AC} strokeWidth="5" strokeLinecap="round" fill="none">
+      <g className="fx-layer" style={{ ["--d" as string]: "14px" }} stroke={AC} strokeWidth="5" strokeLinecap="round" fill="none">
         <path d="M418 400V70" />
         <path d="M418 70H150M418 70h80" />
         <path d="M418 70 300 120M418 70l60 30" strokeWidth="2.5" />
@@ -18,7 +18,7 @@ export function HeroArt() {
       <rect x="186" y="130" width="40" height="22" rx="3" fill={B1} />
       <rect x="486" y="76" width="26" height="30" rx="3" fill={AC} />
       {/* khung kết cấu nhà */}
-      <g fill="none" stroke={B5} strokeWidth="7">
+      <g className="fx-layer" style={{ ["--d" as string]: "6px" }} fill="none" stroke={B5} strokeWidth="7">
         <path d="M90 400V190h240v210" />
         <path d="M90 260h240M90 330h240M170 190v210M250 190v210" strokeWidth="5" />
       </g>
@@ -27,7 +27,7 @@ export function HeroArt() {
       </g>
       <rect x="176" y="196" width="68" height="60" fill={AC} fillOpacity="0.9" />
       {/* vật liệu xếp chồng */}
-      <g>
+      <g className="fx-layer" style={{ ["--d" as string]: "10px" }}>
         {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => (
           <rect key={`${r}${c}`} x={350 + c * 26 + (r % 2 ? 13 : 0)} y={386 - r * 16} width="24" height="13" rx="2" fill={(r + c) % 2 ? B1 : "#FFFFFF"} fillOpacity={(r + c) % 2 ? 1 : 0.85} />
         )))}

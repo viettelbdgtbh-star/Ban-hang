@@ -25,19 +25,19 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-100">Sản phẩm</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {categories.map((c) => (
-              <li key={c.slug}><Link href={`/san-pham?danh-muc=${c.slug}`} className="text-white/90 hover:text-white hover:underline">{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/san-pham?danh-muc=${c.slug}`} className="text-white/90 hover:text-white fx-link">{c.name}</Link></li>
             ))}
           </ul>
         </div>
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-100">Hỗ trợ khách hàng</h2>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><Link href="/bao-gia" className="text-white/90 hover:underline">Yêu cầu báo giá</Link></li>
-            <li><Link href="/tra-cuu" className="text-white/90 hover:underline">Tra cứu yêu cầu</Link></li>
-            <li><Link href="/chinh-sach#giao-hang" className="text-white/90 hover:underline">Chính sách giao hàng</Link></li>
-            <li><Link href="/chinh-sach#doi-tra" className="text-white/90 hover:underline">Chính sách đổi trả</Link></li>
-            <li><Link href="/chinh-sach#bao-mat" className="text-white/90 hover:underline">Chính sách bảo mật</Link></li>
-            <li><Link href="/chinh-sach#dieu-khoan" className="text-white/90 hover:underline">Điều khoản sử dụng</Link></li>
+            <li><Link href="/bao-gia" className="text-white/90 fx-link">Yêu cầu báo giá</Link></li>
+            <li><Link href="/tra-cuu" className="text-white/90 fx-link">Tra cứu yêu cầu</Link></li>
+            <li><Link href="/chinh-sach#giao-hang" className="text-white/90 fx-link">Chính sách giao hàng</Link></li>
+            <li><Link href="/chinh-sach#doi-tra" className="text-white/90 fx-link">Chính sách đổi trả</Link></li>
+            <li><Link href="/chinh-sach#bao-mat" className="text-white/90 fx-link">Chính sách bảo mật</Link></li>
+            <li><Link href="/chinh-sach#dieu-khoan" className="text-white/90 fx-link">Điều khoản sử dụng</Link></li>
           </ul>
         </div>
         <div>
@@ -45,7 +45,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-2.5"><IconMap size={18} className="mt-0.5 shrink-0 text-accent-500" /><span>{site.address ?? `Địa chỉ: ${PENDING}`}</span></li>
             <li className="flex gap-2.5"><IconPhone size={18} className="mt-0.5 shrink-0 text-accent-500" />
-              {site.hotline ? <a href={telHref(site.hotline)} className="font-semibold hover:underline">{site.hotline}</a> : <span>Hotline: {PENDING}</span>}
+              {site.hotline ? <a href={telHref(site.hotline)} className="font-semibold fx-link">{site.hotline}</a> : <span>Hotline: {PENDING}</span>}
             </li>
             <li className="flex gap-2.5"><IconMail size={18} className="mt-0.5 shrink-0 text-accent-500" />
               {site.email ? <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a> : <span>Email: {PENDING}</span>}

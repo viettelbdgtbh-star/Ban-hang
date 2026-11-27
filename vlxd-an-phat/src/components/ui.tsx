@@ -19,7 +19,7 @@ export function SectionHeading({ eyebrow, title, desc, action }: { eyebrow?: str
         {desc && <p className="mt-3 text-base text-ink-muted">{desc}</p>}
       </div>
       {action && (
-        <Link href={action.href} className="shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline">{action.label} →</Link>
+        <Link href={action.href} className="shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 fx-link">{action.label} →</Link>
       )}
     </div>
   );

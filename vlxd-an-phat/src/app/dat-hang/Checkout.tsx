@@ -132,7 +132,7 @@ export function Checkout() {
                 <div><dt className="text-ink-muted">Giao tới</dt><dd className="font-semibold">{delivery.address}, {delivery.province}</dd>{delivery.expectedDate && <dd className="text-ink-muted">Cần hàng: {new Date(delivery.expectedDate).toLocaleDateString("vi-VN")}</dd>}</div>
                 {note && <div className="sm:col-span-2"><dt className="text-ink-muted">Ghi chú</dt><dd>{note}</dd></div>}
               </dl>
-              <button type="button" onClick={() => setStep(1)} className="mt-4 text-sm font-semibold text-brand-600 hover:underline">Sửa thông tin</button>
+              <button type="button" onClick={() => setStep(1)} className="mt-4 text-sm font-semibold text-brand-600 fx-link">Sửa thông tin</button>
             </FormCard>
             <div className="rounded-lg border border-line bg-white p-5">
               <Field id="agree" label="Xác nhận" error={errors.agree}>
@@ -144,7 +144,7 @@ export function Checkout() {
               {state.s === "err" && <div className="mt-4"><ErrorBox message={state.message} /></div>}
               <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
                 <button type="button" onClick={() => setStep(1)} className={btn.outline}>← Quay lại</button>
-                <button type="button" onClick={submit} disabled={state.s === "sending"} className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600 disabled:opacity-60">
+                <button type="button" onClick={submit} disabled={state.s === "sending"} className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent-500 px-6 text-sm font-bold text-ink hover:bg-accent-600 fx-btn disabled:opacity-60">
                   {state.s === "sending" ? "Đang gửi…" : unpriced ? "Gửi yêu cầu – chờ báo giá" : "Gửi yêu cầu đặt hàng"}
                 </button>
               </div>
